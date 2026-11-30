@@ -1,0 +1,6 @@
+import jwt from 'jsonwebtoken';
+export class HttpError extends Error{constructor(status,message){super(message);this.status=status}}
+export const wrap=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
+export const validate=schema=>(req,res,next)=>{const r=schema.safeParse(req.body);if(!r.success)return next(new HttpError(400,r.error.issues.map(i=>i.path.join('.')+': '+i.message).join('; ')));req.body=r.data;next()};
+export function auth(req,res,next){try{const h=req.headers.authorization;if(!h?.startsWith('Bearer '))throw Error();const payload=jwt.verify(h.slice(7),process.env.JWT_SECRET,{algorithms:['HS256']});req.user=Number(payload.sub);if(!Number.isSafeInteger(req.user)||req.user<1)throw Error();next()}catch{next(new HttpError(401,'Invalid or expired token'))}}
+export function errors(err,req,res,next){if(err.code==='ER_DUP_ENTRY')return res.status(409).json({message:'Already exists'});if(err.code==='ER_ROW_IS_REFERENCED_2')return res.status(409).json({message:'Category contains tasks'});if(err.code==='ER_NO_REFERENCED_ROW_2')return res.status(400).json({message:'Invalid category'});const status=err.status||500;if(status===500)console.error(err.code||err.name);res.status(status).json({message:status===500?'Internal server error':err.message})}

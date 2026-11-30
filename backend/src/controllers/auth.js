@@ -1,0 +1,2 @@
+import * as s from '../services/auth.js';
+export const register=async(req,res)=>{await s.register(req.body);res.status(201).json({message:'Check your email'})};export const resend=async(req,res)=>{await s.resend(req.body);res.json({message:'If eligible, activation sent'})};export const verify=async(req,res)=>{await s.verify(req.body);res.json({message:'Email verified'})};export const login=async(req,res)=>res.json(await s.login(req.body));

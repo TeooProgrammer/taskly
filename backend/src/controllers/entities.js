@@ -1,0 +1,3 @@
+import * as s from '../services/entities.js';import {HttpError} from '../middlewares/common.js';
+const id=req=>{const n=Number(req.params.id);if(!Number.isSafeInteger(n)||n<1)throw new HttpError(400,'Invalid ID');return n};
+export const controller=type=>({list:async(req,res)=>res.json(await s.list(type,req.user)),get:async(req,res)=>res.json(await s.get(type,req.user,id(req))),create:async(req,res)=>res.status(201).json(await s.create(type,req.user,req.body)),update:async(req,res)=>res.json(await s.update(type,req.user,id(req),req.body)),remove:async(req,res)=>{await s.remove(type,req.user,id(req));res.sendStatus(204)}});
