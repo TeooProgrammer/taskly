@@ -1,11 +1,133 @@
-# Taskly
-Gestor personal de tareas bilingüe con React, Express y MySQL. Monorepo: [frontend](frontend/README.md) y [backend](backend/README.md). Cada usuario administra sus propias tareas y categorías. Incluye lista, Kanban por estado y calendario por vencimiento.
+﻿# Taskly | Trabajo Integrador Final UTN
 
-## Inicio local
-Requisitos: Node.js 22, npm, MySQL 8 y una cuenta SMTP. Crear la base `taskly`, ejecutar `backend/schema.sql` dentro de ella y configurar los archivos `.env` de ambos proyectos a partir de `.env.example`. Ejecutar `npm install` y `npm run dev` en cada carpeta, en terminales separadas. Abrir http://localhost:5173. Registrar un usuario, verificar el correo, iniciar sesión y crear una categoría antes de crear tareas.
+## Información académica
 
-## Entrega y despliegue
-Subir este directorio a GitHub sin archivos `.env`. Provisionar MySQL accesible desde el backend, ejecutar schema.sql y configurar las variables del backend con los datos reales. Crear un servicio Node en un proveedor compatible (por ejemplo Render), directorio raíz `backend`, build `npm install`, inicio `npm start`. Configurar SMTP compatible con el proveedor y TLS según corresponda. Crear un proyecto Vercel con raíz `frontend`, build `npm run build`, salida `dist`, y `VITE_API_URL` igual a la URL HTTPS del backend seguida de `/api`. Configurar `FRONTEND_URL` en el backend con el origen HTTPS del frontend sin barra final. Verificar `/health` y probar registro, activación y CRUD. Los proveedores y sus planes deben verificarse antes de contratar. No hay URLs públicas creadas todavía.
+- **Autor:** Mateo Lavecchia
+- **Institución:** Universidad Tecnológica Nacional (UTN)
+- **Curso:** Backend Developer
+- **Turno:** Mañana
+- **Proyecto:** Trabajo Integrador Final (TIF)
+- **Año:** 2026
+
+## Contexto del proyecto
+
+Taskly es una aplicación web Full Stack desarrollada como Trabajo Integrador Final del curso Backend Developer de la Universidad Tecnológica Nacional (UTN).
+
+El proyecto tiene como objetivo integrar los conocimientos adquiridos durante el curso mediante el desarrollo de una API REST funcional, incorporando persistencia de datos, autenticación de usuarios, validación de información, arquitectura por capas y despliegue en producción.
+
+Como complemento al backend, se desarrolló una interfaz web con React que permite gestionar tareas y categorías personales mediante una experiencia intuitiva, bilingüe y adaptable a diferentes dispositivos.
+
+## Enlaces de entrega
+
+- **Repositorio GitHub:** https://github.com/TeooProgrammer/taskly
+- **Frontend:** https://tasklyutntif.netlify.app
+- **Backend:** https://taskly-production-9b2fbbd6.up.railway.app
+- **API REST:** https://taskly-production-9b2fbbd6.up.railway.app/api
+- **Health check:** https://taskly-production-9b2fbbd6.up.railway.app/health
+
+## Tecnologías utilizadas
+
+| Componente | Tecnología |
+|---|---|
+| Frontend | React, Vite, CSS, Lucide |
+| Backend | Node.js, Express |
+| Base de datos | MySQL |
+| Autenticación | JWT, bcrypt |
+| Validación | Zod |
+| Correo electrónico | Nodemailer, Gmail API, OAuth 2.0 |
+| Hosting frontend | Netlify |
+| Hosting backend y base de datos | Railway |
+| Control de versiones | Git y GitHub |
+| Pruebas de API | Postman |
+
+## Funcionalidades
+
+- Registro de usuarios.
+- Verificación de cuentas mediante correo electrónico.
+- Reenvío de correo de activación.
+- Inicio y cierre de sesión.
+- Autenticación mediante JWT.
+- CRUD completo de tareas y categorías.
+- Gestión de estados, prioridades y vencimientos.
+- Vista de lista.
+- Tablero Kanban.
+- Calendario de tareas.
+- Modo claro y oscuro.
+- Idiomas español e inglés.
+- Interfaz responsive.
+- Persistencia de datos en MySQL.
+
+## Arquitectura
+
+El proyecto utiliza un monorepo con frontend y backend independientes.
+
+El backend implementa una arquitectura por capas:
+
+- Routes: definición de endpoints.
+- Controllers: gestión de solicitudes y respuestas HTTP.
+- Services: lógica de negocio.
+- Repositories: acceso a la base de datos.
+- Middlewares: autenticación y gestión de errores.
+
+La base de datos contiene tres tablas relacionadas: users, categories y tasks. Cada usuario administra sus propias tareas y categorías.
+
+## Instalación local
+
+Requisitos: Node.js 22 o superior, npm, MySQL 8 y credenciales de Gmail API.
+
+1. Clonar el repositorio.
+2. Crear una base de datos MySQL llamada taskly.
+3. Ejecutar backend/schema.sql.
+4. Crear los archivos .env a partir de los respectivos .env.example.
+5. Configurar las credenciales de MySQL, JWT y Gmail API.
+6. Ejecutar npm install y npm run dev dentro de backend.
+7. Ejecutar npm install y npm run dev dentro de frontend, en otra terminal.
+8. Abrir http://localhost:5173.
+
+## Despliegue en producción
+
+El backend y la base de datos MySQL se encuentran alojados en Railway.
+
+El frontend se encuentra alojado en Netlify, utilizando npm run build y el directorio dist.
+
+El envío de correos electrónicos utiliza Gmail API mediante HTTPS y OAuth 2.0, junto con Nodemailer para construir los mensajes.
+
+Las credenciales se administran mediante variables de entorno y no se incluyen en el repositorio.
+
+## Pruebas con Postman
+
+Importar el archivo backend/Taskly.postman_collection.json.
+
+Configurar la variable base con:
+
+https://taskly-production-9b2fbbd6.up.railway.app/api
+
+La colección incluye los endpoints de registro, verificación, reenvío de activación, inicio de sesión y operaciones CRUD de tareas y categorías.
 
 ## Pruebas manuales
-Importar backend/Taskly.postman_collection.json. Registrar, verificar mediante el token del correo, iniciar sesión, crear categoría y tarea, consultar, editar y eliminar tarea, luego categoría. Probar JWT ausente/expirado, correo sin verificar, datos inválidos, acceso cruzado con otro usuario y eliminación de categoría con tareas. Revisar las tres vistas, ambos idiomas y temas a 320, 768 y 2000 px. Estas pruebas requieren infraestructura configurada.
+
+- Registro, activación e inicio de sesión.
+- Creación, consulta, edición y eliminación de tareas y categorías.
+- Persistencia de datos.
+- Navegación entre lista, Kanban y calendario.
+- Cambio de idioma y tema.
+- Validación de datos.
+- Autenticación mediante JWT.
+- Comprobación responsive entre 320 y 2000 px.
+
+## Documentación adicional
+
+- [Documentación del backend](backend/README.md)
+- [Documentación del frontend](frontend/README.md)
+- [Esquema de base de datos](backend/schema.sql)
+- [Colección Postman](backend/Taskly.postman_collection.json)
+- [Política de privacidad](https://tasklyutntif.netlify.app/privacy.html)
+- [Condiciones del servicio](https://tasklyutntif.netlify.app/terms.html)
+
+## Autor
+
+**Mateo Lavecchia**
+
+Trabajo Integrador Final - Backend Developer.
+
+Universidad Tecnológica Nacional (UTN) - 2026.
