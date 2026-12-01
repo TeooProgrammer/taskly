@@ -22,3 +22,29 @@ Base `/api`. JSON. Bearer JWT obligatorio en todas las rutas de entidades. JWT v
 
 Categoría: `{ "name":"Estudio", "color":"#22c55e" }`.
 Tarea: `{ "title":"Estudiar", "description":"React", "category_id":1, "status":"pending", "priority":"medium", "due_date":"2026-12-15" }`. Estados pending/progress/done; prioridades low/medium/high; fecha admite null. Contraseña mínimo 8 caracteres y máximo 72 bytes. Errores JSON con message: 400, 401, 403, 404, 409, 429, 500. Importar la colección Postman incluida. Ver README raíz para despliegue y pruebas.
+
+## Configuracion actual del correo
+
+El envio de correos utiliza Gmail API mediante HTTPS y Nodemailer para construir los mensajes.
+
+Variables requeridas:
+- GMAIL_CLIENT_ID
+- GMAIL_CLIENT_SECRET
+- GMAIL_REFRESH_TOKEN
+- SMTP_FROM
+
+Configurar OAuth en Google Cloud, habilitar Gmail API y obtener un refresh token con el permiso gmail.send.
+
+La implementacion actual reemplaza el envio directo mediante SMTP, tanto localmente como en produccion.
+
+## API publicada
+
+https://taskly-production-9b2fbbd6.up.railway.app
+
+## Postman
+
+Importar Taskly.postman_collection.json y configurar la variable base con:
+
+https://taskly-production-9b2fbbd6.up.railway.app/api
+
+Completar email y password con una cuenta de prueba. Para verificar una cuenta nueva, copiar el token recibido por correo en la variable activation.
